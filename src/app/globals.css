@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #232427;
+  --color-grey: #58585a;
+  --color-quiet: #5f6676;
+  --color-line: #d3d9e6;
+  --color-edge: #7b859c;
+  --color-paper: #edf0f7;
+  --color-navy: #071c5d;
+  --color-navy-deep: #04123f;
+  --color-navy-line: #34457f;
+  --color-navy-text: #c6cee4;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-serif: var(--font-pt-serif), Georgia, serif;
+
+  --radius-*: initial;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+  button,
+  select,
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-navy);
+    outline-offset: 2px;
+  }
+  .on-navy :focus-visible {
+    outline-color: var(--color-white);
+  }
+  ::selection {
+    background: var(--color-navy);
+    color: var(--color-white);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.5rem;
+  font-weight: 500;
+  transition: background-color 150ms, border-color 150ms, color 150ms;
+}
+
+@utility btn-main {
+  background: var(--color-navy);
+  color: var(--color-white);
+  &:hover:not(:disabled) {
+    background: var(--color-navy-deep);
+  }
+  &:disabled {
+    background: var(--color-line);
+    color: var(--color-grey);
+  }
+}
+
+@utility btn-white {
+  background: var(--color-white);
+  color: var(--color-navy);
+  &:hover {
+    background: var(--color-navy-text);
+  }
+}
+
+/* The one white work area on each screen. */
+@utility sheet {
+  background: var(--color-white);
+  border: 1px solid var(--color-line);
+}
+
+@utility btn-line {
+  border: 1px solid var(--color-edge);
+  &:hover:not(:disabled) {
+    border-color: var(--color-ink);
+    background: var(--color-paper);
+  }
+  &:disabled {
+    color: var(--color-quiet);
+    border-color: var(--color-line);
+  }
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-edge);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 150ms;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@utility field {
+  width: 100%;
+  min-height: 2.875rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-edge);
+  background: var(--color-white);
+  font-size: 1rem;
+  transition: border-color 150ms;
+  &:hover {
+    border-color: var(--color-ink);
+  }
+  &:focus {
+    outline: 1px solid var(--color-navy);
+    outline-offset: 0;
+    border-color: var(--color-navy);
+  }
+  &::placeholder {
+    color: var(--color-quiet);
+  }
+}
+
+/* A thin moving line while we wait. Still, for reduced motion. */
+@utility waiting {
+  position: relative;
+  height: 1px;
+  overflow: hidden;
+  background: var(--color-line);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 30%;
+    background: var(--color-navy);
+    animation: slide 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(340%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
